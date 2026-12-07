@@ -12,6 +12,7 @@ export type AffiliatePlacement =
   | "service_card"
   | "campaign"
   | "alternatives"
+  | "versus"
 
 export type AffiliateLinkType = "affiliate" | "official"
 

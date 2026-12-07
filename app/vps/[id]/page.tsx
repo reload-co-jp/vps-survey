@@ -8,6 +8,7 @@ import {
 } from "../../../components/affiliate-link"
 import { AffiliateAlternatives } from "../../../components/affiliate-alternatives"
 import { TrackOnMount } from "../../../components/analytics-listener"
+import { getPairsForService } from "../../../lib/compare"
 import { FloatingCta } from "../../../components/floating-cta"
 import { Breadcrumbs } from "../../../components/breadcrumbs"
 import { PriceComparisonTable } from "../../../components/price-comparison-table"
@@ -190,6 +191,7 @@ const VpsDetailPage = async ({ params }: Props) => {
 
   // 提携リンクのないサービスのページでは、同じメモリ帯の提携先国内VPSを比較候補として出す
   const showAlternatives = !hasAffiliate(service)
+  const versusPairs = getPairsForService(service.id)
   const alternativesMemory = service.plans.some((plan) => plan.memory === 2)
     ? 2
     : Math.max(1, Math.ceil(lowestPricePlan.memory))
@@ -674,6 +676,32 @@ const VpsDetailPage = async ({ params }: Props) => {
         id="related"
         title={`${service.name}と比較したいVPS・関連ページ`}
       >
+        {versusPairs.length ? (
+          <div style={{ display: "grid", gap: "0.4rem" }}>
+            <h3 style={h3Style}>{service.name}と1対1で比較</h3>
+            <ul
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "0.5rem 1rem",
+                listStyle: "none",
+                padding: 0,
+              }}
+            >
+              {versusPairs.map((pair) => {
+                const other =
+                  pair.left.id === service.id ? pair.right : pair.left
+                return (
+                  <li key={pair.slug}>
+                    <Link href={`/compare/${pair.slug}/`} style={linkStyle}>
+                      {service.name} vs {other.name}
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        ) : null}
         <div style={responsiveGrid("220px")}>
           {relatedServices.map((item) => {
             const plan = getLowestPricePlan(item)

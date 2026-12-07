@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next"
 import { getAllArticles } from "../lib/articles"
+import { getAllPairs } from "../lib/compare"
 import { getAllNews } from "../lib/news"
 import { getAllCheckDates } from "../lib/price-history"
 import { lastModified, siteUrl } from "../lib/site"
@@ -87,6 +88,18 @@ const sitemap = (): MetadataRoute.Sitemap => {
     ...getAllUseCases().map((useCase) => ({
       url: `${siteUrl}/use-cases/${useCase.slug}/`,
       lastModified: `${useCase.updatedAt}T00:00:00+09:00`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    {
+      url: `${siteUrl}/compare/`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    },
+    ...getAllPairs().map((pair) => ({
+      url: `${siteUrl}/compare/${pair.slug}/`,
+      lastModified: `${[pair.left.priceCheckedAt, pair.right.priceCheckedAt].sort().at(-1)}T00:00:00+09:00`,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),

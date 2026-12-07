@@ -63,6 +63,20 @@ const entryGroups = [
     ],
   },
   {
+    title: "2社を比べる",
+    links: [
+      {
+        href: "/compare/conoha-vs-xserver/",
+        label: "ConoHa VPS vs XServer VPS",
+      },
+      {
+        href: "/compare/xserver-vs-shin-vps/",
+        label: "XServer VPS vs シンVPS",
+      },
+      { href: "/compare/", label: "1対1比較の一覧" },
+    ],
+  },
+  {
     title: "国内・海外から探す",
     links: [
       { href: "/lp/domestic-vps/", label: "国内VPS比較" },

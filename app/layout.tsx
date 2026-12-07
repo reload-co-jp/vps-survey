@@ -23,6 +23,7 @@ const footerLpLinks = [
 ]
 const footerGuideLinks = [
   { href: "/use-cases/", label: "用途別VPS比較" },
+  { href: "/compare/", label: "VPS 1対1比較" },
   { href: "/price-history/", label: "VPS料金推移・値上げ履歴" },
   {
     href: "/storage/object-storage-comparison/",
