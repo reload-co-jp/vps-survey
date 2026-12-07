@@ -1,30 +1,39 @@
 import type { Metadata } from "next"
 import { FilteredVpsPage } from "../../../components/filtered-vps-page"
 import { BulletList, Section, textStyle } from "../../../components/ui"
-import { getAllServices, getLowestPricePlan } from "../../../lib/vps"
+import {
+  formatPrice,
+  getAllServices,
+  getLowestPricePlan,
+  latestCheckedMonth,
+} from "../../../lib/vps"
 import { buildLpMetadata } from "../seo"
 
 const path = "/lp/domestic-vps/"
-const title = "国内VPS比較｜日本リージョンのVPSを料金・スペックで一覧比較"
+const rows = getAllServices()
+  .filter((service) => service.region === "JP")
+  .map((service) => ({ service, plan: getLowestPricePlan(service) }))
+  .sort((left, right) => left.plan.price - right.plan.price)
+
+const minPrice = formatPrice(rows[0].service, rows[0].plan.price)
+const checked = latestCheckedMonth(
+  rows.map(({ service }) => service.priceCheckedAt)
+)
+const title = `国内VPS比較【${checked}】月${minPrice}〜 ${rows.length}社を料金順に一覧`
 
 export const metadata: Metadata = buildLpMetadata({
   title,
-  description:
-    "日本国内にサーバーを置ける国内VPSを最安プランの月額料金順に比較。ConoHa VPS、さくらのVPS、XServer VPS、シンVPS、KAGOYA CLOUD VPS、WebARENA Indigoなどの料金・CPU・メモリ・課金方式を確認日つきで掲載。",
-  ogDescription: "国内VPSを最安プランの月額料金順に一覧比較。",
+  description: `国内VPSは月${minPrice}から。ConoHa VPS、さくらのVPS、XServer VPS、シンVPS、KAGOYA CLOUD VPS、WebARENA Indigoなど日本リージョンの${rows.length}社を最安プランの月額料金順に比較。CPU・メモリ・課金方式を確認日つきで掲載。`,
+  ogDescription: `国内VPS${rows.length}社を最安プランの月額料金順に一覧比較。最安は月${minPrice}〜。`,
   path,
   keywords: [
     "国内VPS 比較",
     "日本 VPS",
     "国内VPS おすすめ",
     "VPS 日本リージョン",
+    "国内VPS 安い",
   ],
 })
-
-const rows = getAllServices()
-  .filter((service) => service.region === "JP")
-  .map((service) => ({ service, plan: getLowestPricePlan(service) }))
-  .sort((left, right) => left.plan.price - right.plan.price)
 
 const DomesticVpsPage = () => (
   <FilteredVpsPage

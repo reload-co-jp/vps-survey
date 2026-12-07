@@ -45,7 +45,10 @@ const entryGroups = [
   {
     title: "スペックから探す",
     links: [
+      { href: "/lp/memory-1gb/", label: "メモリ1GBのVPS比較" },
       { href: "/lp/memory-2gb/", label: "メモリ2GBのVPS比較" },
+      { href: "/lp/memory-4gb/", label: "メモリ4GBのVPS比較" },
+      { href: "/lp/memory-8gb/", label: "メモリ8GBのVPS比較" },
       { href: "#vps-compare", label: "CPU・メモリで絞り込む" },
     ],
   },

@@ -1,12 +1,29 @@
 import type { Metadata } from "next"
 import { FilteredVpsPage } from "../../../components/filtered-vps-page"
 import { BulletList, Section, textStyle } from "../../../components/ui"
-import { getAllServices, getLowestPricePlan } from "../../../lib/vps"
+import {
+  getAllServices,
+  getLowestPricePlan,
+  latestCheckedMonth,
+} from "../../../lib/vps"
 import { buildLpMetadata } from "../seo"
 
 const path = "/lp/overseas-vps/"
-const title =
-  "海外VPS比較｜Amazon Lightsail・DigitalOcean・Linodeの料金とスペック"
+
+const rows = getAllServices()
+  .filter((service) => service.region === "GLOBAL")
+  .map((service) => ({ service, plan: getLowestPricePlan(service) }))
+  .sort((left, right) =>
+    left.service.currency === right.service.currency
+      ? left.plan.price - right.plan.price
+      : left.service.currency === "JPY"
+        ? -1
+        : 1
+  )
+
+const title = `海外VPS比較【${latestCheckedMonth(
+  rows.map(({ service }) => service.priceCheckedAt)
+)}】Lightsail・DigitalOcean・Linodeの料金`
 
 export const metadata: Metadata = buildLpMetadata({
   title,
@@ -22,17 +39,6 @@ export const metadata: Metadata = buildLpMetadata({
     "Linode 料金",
   ],
 })
-
-const rows = getAllServices()
-  .filter((service) => service.region === "GLOBAL")
-  .map((service) => ({ service, plan: getLowestPricePlan(service) }))
-  .sort((left, right) =>
-    left.service.currency === right.service.currency
-      ? left.plan.price - right.plan.price
-      : left.service.currency === "JPY"
-        ? -1
-        : 1
-  )
 
 const OverseasVpsPage = () => (
   <FilteredVpsPage

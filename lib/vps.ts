@@ -68,6 +68,12 @@ export const formatPriceCheckedAt = (service: VpsService) => {
   return `${year}年${month}月${day}日`
 }
 
+/** 料金確認日のうち最新の年月（タイトルの鮮度表示用。実際の確認日に基づく） */
+export const latestCheckedMonth = (dates: string[]) => {
+  const [year, month] = [...dates].sort().at(-1)!.split("-").map(Number)
+  return `${year}年${month}月`
+}
+
 export const formatMemoryLabel = (memory: number) =>
   memory < 1 ? `${Math.round(memory * 1024)}MB` : `${memory}GB`
 
