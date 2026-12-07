@@ -15,8 +15,11 @@ export type UseCaseGuide = {
 }
 
 export type ProviderContent = {
-  /** <title>。サイト名はテンプレートで付与される */
-  seoTitle: string
+  /**
+   * <title> 用のサービス表記。検索される別表記（カタカナ・旧称）を括弧で添える。
+   * title 本体は料金・プラン数を含めて app/vps/[id]/page.tsx で自動生成する
+   */
+  seoName?: string
   h1: string
   /** 冒頭リード。数値は含めず、料金は自動生成のサマリーで出す */
   lead: string
@@ -41,8 +44,6 @@ export const reputationDisclaimer = reputationNote
 
 const contents: Record<string, ProviderContent> = {
   "webarena-indigo": {
-    seoTitle:
-      "WebARENA Indigoの料金・評判を徹底比較｜メリット・デメリットとおすすめプラン",
     h1: "WebARENA Indigoの料金・評判・おすすめプラン",
     lead: "WebARENA Indigoは、時間単位の従量課金に月額上限が設定された国内VPSです。使った時間分だけ課金され、月の上限額を超えないため、検証や短期利用で無駄が出にくいのが特徴です。最小の768MBプランはIPv6専用のため、IPv4での公開が必要な場合は1GB以上を選びます。",
     operator: "NTTPCコミュニケーションズ",
@@ -110,8 +111,7 @@ const contents: Record<string, ProviderContent> = {
     updatedAt: "2026-11-26",
   },
   kagoya: {
-    seoTitle:
-      "KAGOYA CLOUD VPS（KAGOYA VPS）の料金・評判｜プラン別スペックと他社比較",
+    seoName: "KAGOYA CLOUD VPS（カゴヤVPS）",
     h1: "KAGOYA CLOUD VPSの料金・評判・プラン比較",
     lead: "KAGOYA CLOUD VPSは、カゴヤ・ジャパンが提供する国内VPSです。日額課金に月額上限が設定されており、短期間の検証から常時稼働の本番運用まで使えます。全プランでNVMe SSDを採用しているのも特徴です。",
     operator: "カゴヤ・ジャパン",
@@ -185,8 +185,7 @@ const contents: Record<string, ProviderContent> = {
     updatedAt: "2026-11-26",
   },
   "shin-vps": {
-    seoTitle:
-      "シンVPSの料金・評判｜スタンダードと大容量メモリプランの違い・他社比較",
+    seoName: "シンVPS（Shin VPS）",
     h1: "シンVPSの料金・評判・おすすめプラン",
     lead: "シンVPSは、エックスサーバー株式会社が提供する国内VPSです。CPU・メモリ・ストレージのバランスが取れたスタンダードプランと、メモリ単価を抑えた大容量メモリプランの2系統があり、用途に応じて選べます。",
     operator: "エックスサーバー株式会社",
@@ -251,8 +250,6 @@ const contents: Record<string, ProviderContent> = {
     updatedAt: "2026-11-26",
   },
   conoha: {
-    seoTitle:
-      "ConoHa VPSの料金・スペック・評判｜全プラン比較とメリット・デメリット",
     h1: "ConoHa VPSの料金・スペック・評判",
     lead: "ConoHa VPSは、GMOインターネットグループが提供する国内VPSです。512MBから128GBまでプランの幅が広く、小さく始めて必要に応じてスケールアップしやすいのが特徴です。管理画面が分かりやすく、初めてVPSを使う人にも選ばれています。",
     operator: "GMOインターネットグループ",
@@ -321,7 +318,7 @@ const contents: Record<string, ProviderContent> = {
     updatedAt: "2026-11-26",
   },
   sakura: {
-    seoTitle: "さくらのVPSの料金・評判｜プラン別スペックと他社比較",
+    seoName: "さくらのVPS（さくらインターネット）",
     h1: "さくらのVPSの料金・評判・プラン比較",
     lead: "さくらのVPSは、さくらインターネットが提供する国内VPSです。長く提供されているサービスで、構築手順などの情報がWeb上に多いのが特徴です。上位プランほどストレージ容量が大きくなる料金体系です。",
     operator: "さくらインターネット",
@@ -373,7 +370,6 @@ const contents: Record<string, ProviderContent> = {
     updatedAt: "2026-11-26",
   },
   xserver: {
-    seoTitle: "XServer VPSの料金・評判｜プラン別スペックとメリット・デメリット",
     h1: "XServer VPSの料金・評判・プラン比較",
     lead: "XServer VPSは、エックスサーバー株式会社が提供する国内VPSです。2GBプランからの構成で、上位プランになるほどストレージ容量も大きくなります。同社のシンVPSとは料金体系やプラン構成が異なります。",
     operator: "エックスサーバー株式会社",

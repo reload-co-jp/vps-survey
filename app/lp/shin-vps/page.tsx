@@ -10,7 +10,7 @@ import { PrDisclosure } from "../../../components/affiliate-link"
 import { getOutboundUrl, getServiceById } from "../../../lib/vps"
 
 const pageTitle =
-  "2026年版 シンVPS完全ガイド | コスパで選ぶなら国内VPSの最有力候補"
+  "シンVPSのおすすめプランと料金【2026年版】月750円〜の選び方ガイド"
 const pageDescription =
   "シンVPSはNVMe SSD・大容量メモリプランが月750円から使える高コスパ国内VPS。料金・スペック・メリット・おすすめ用途を徹底解説します。"
 const publishedAt = "2026-04-18T09:00:00+09:00"

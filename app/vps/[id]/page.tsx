@@ -70,8 +70,10 @@ export const generateStaticParams = () =>
 const getSeo = (service: VpsService) => {
   const content = getProviderContent(service.id)
   const lowest = getLowestPricePlan(service)
-  const title = content?.seoTitle ?? `${service.name}の料金・評判・スペック比較`
-  const description = `${service.name}の料金は月額${formatPrice(service, lowest.price)}から（${formatPriceCheckedAt(service)}確認）。全${service.plans.length}プランのスペック、他社VPSとの料金比較、メリット・デメリット、おすすめ用途を解説します。`
+  const price = formatPrice(service, lowest.price)
+  // 検索結果で目に入る前半に「料金・評判」と最安値を置く
+  const title = `${content?.seoName ?? service.name}の料金・評判｜月${price}〜・全${service.plans.length}プランを他社と比較`
+  const description = `${service.name}の料金は月額${price}から（${formatPriceCheckedAt(service)}確認）。全${service.plans.length}プランのスペック一覧、他社VPSとの料金比較、評判で挙がりやすいメリット・デメリット、用途別のおすすめプランをまとめています。`
   return { title, description }
 }
 
