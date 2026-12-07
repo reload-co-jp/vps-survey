@@ -39,6 +39,7 @@ const entryGroups = [
     title: "料金から探す",
     links: [
       { href: "/lp/cheap-vps/", label: "格安VPS比較（最安プラン順）" },
+      { href: "/price-history/", label: "VPS料金推移・値上げ履歴" },
       { href: "#vps-compare", label: "価格帯で絞り込んで比較" },
     ],
   },

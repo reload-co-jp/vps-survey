@@ -391,6 +391,18 @@ const VpsDetailPage = async ({ params }: Props) => {
                 <tr key={plan.id}>
                   <th scope="row" style={{ ...tdStyle, fontWeight: 600 }}>
                     {plan.name}
+                    {plan.newSignupSuspended ? (
+                      <span
+                        style={{
+                          color: "#b91c1c",
+                          display: "block",
+                          fontSize: "0.72rem",
+                          fontWeight: 600,
+                        }}
+                      >
+                        新規受付停止中
+                      </span>
+                    ) : null}
                   </th>
                   <td style={{ ...tdStyle, color: "#c2410c", fontWeight: 700 }}>
                     {formatPrice(service, plan.price)}
@@ -410,6 +422,14 @@ const VpsDetailPage = async ({ params }: Props) => {
         <p style={noteStyle}>
           料金は当サイトが{checkedAt}
           時点で確認した公式サイトの掲載額です。契約期間・支払い方法・キャンペーンにより実際の支払額は変わる場合があります。
+        </p>
+        <p style={noteStyle}>
+          <Link
+            href={`/price-history/#history-${service.id}`}
+            style={linkStyle}
+          >
+            {service.name}の料金推移・値上げ履歴を見る →
+          </Link>
         </p>
         <CtaBox note="リンク先：公式サイトの料金・プランページ">
           <AffiliateLink

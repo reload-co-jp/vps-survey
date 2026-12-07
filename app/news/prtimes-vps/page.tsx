@@ -57,8 +57,16 @@ const PrtimesVpsNewsPage = () => {
     inLanguage: "ja",
     datePublished: "2026-04-16T00:00:00+09:00",
     dateModified: "2026-05-12T00:00:00+09:00",
-    author: { "@type": "Organization", name: "VPS比較サイト", url: "https://vps.reload.co.jp" },
-    publisher: { "@type": "Organization", name: "Reload, Inc.", url: "https://reload.co.jp/" },
+    author: {
+      "@type": "Organization",
+      name: "VPS比較サイト",
+      url: "https://vps.reload.co.jp",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Reload, Inc.",
+      url: "https://reload.co.jp/",
+    },
     mainEntityOfPage: "/news/prtimes-vps/",
   }
 
@@ -125,7 +133,10 @@ const PrtimesVpsNewsPage = () => {
             ホーム
           </Link>
           <span>/</span>
-          <Link href="/news/" style={{ color: "#3EA8FF", textDecoration: "none" }}>
+          <Link
+            href="/news/"
+            style={{ color: "#3EA8FF", textDecoration: "none" }}
+          >
             ニュース一覧
           </Link>
           <span>/</span>
@@ -149,11 +160,14 @@ const PrtimesVpsNewsPage = () => {
           >
             News
           </span>
-          <h1 style={{ fontSize: "clamp(2rem, 4vw, 3.4rem)", lineHeight: 1.08 }}>
+          <h1
+            style={{ fontSize: "clamp(2rem, 4vw, 3.4rem)", lineHeight: 1.08 }}
+          >
             PR TIMES発のVPSニュースまとめ
           </h1>
           <p style={{ color: "#4a5568", lineHeight: 1.9, maxWidth: 820 }}>
-            PR TIMESで公開されているVPS関連リリースの中から、最近の動きとして注目しやすい話題を整理しました。
+            PR
+            TIMESで公開されているVPS関連リリースの中から、最近の動きとして注目しやすい話題を整理しました。
             ここでは2026年3月6日、2026年3月17日、2026年3月18日の3件をニュースとしてまとめています。
           </p>
         </div>
@@ -172,8 +186,8 @@ const PrtimesVpsNewsPage = () => {
           </p>
           <p style={{ color: "#4a5568", lineHeight: 1.85 }}>
             VPS比較の観点では、単なる価格勝負ではなく、「クラウドの中身を隠して運用しやすくする」
-            方向の提案が出てきた点がニュースです。今後は、VPS とクラウドの中間のような立ち位置の
-            サービスが増える流れも見えます。
+            方向の提案が出てきた点がニュースです。今後は、VPS
+            とクラウドの中間のような立ち位置の サービスが増える流れも見えます。
           </p>
           <p style={{ color: "#718096", lineHeight: 1.8 }}>
             出典:{" "}
@@ -183,22 +197,26 @@ const PrtimesVpsNewsPage = () => {
               style={sourceLinkStyle}
               target="_blank"
             >
-              NHN テコラス、専用サーバー感覚で AWS を利用できる「Forwardy ビジネスVPS」を提供開始
+              NHN テコラス、専用サーバー感覚で AWS を利用できる「Forwardy
+              ビジネスVPS」を提供開始
             </a>
           </p>
         </article>
 
         <article style={sectionStyle}>
           <h2 style={{ fontSize: "1.3rem" }}>
-            2026年3月17日: ConoHa VPS byGMO が「KUSANAGI」の上位エディションを提供開始
+            2026年3月17日: ConoHa VPS byGMO
+            が「KUSANAGI」の上位エディションを提供開始
           </h2>
           <p style={{ color: "#4a5568", lineHeight: 1.85 }}>
-            GMOインターネットは、ConoHa VPS byGMO 上で、GMOプライム・ストラテジーの
+            GMOインターネットは、ConoHa VPS byGMO
+            上で、GMOプライム・ストラテジーの
             「KUSANAGI」の上位エディションを提供開始しました。高速CMS実行環境を、
             ライセンス込みで使いやすくしたのがポイントです。
           </p>
           <p style={{ color: "#4a5568", lineHeight: 1.85 }}>
-            これは VPS を単なるサーバーとして売るだけでなく、WordPress やCMS運用を
+            これは VPS を単なるサーバーとして売るだけでなく、WordPress
+            やCMS運用を
             すぐ始めやすい「用途特化型」の提供へ広げる動きとして見られます。
             初心者や事業者にとっては、構築難易度を下げつつ高速実行環境を利用しやすくなる点が魅力です。
           </p>
@@ -210,22 +228,27 @@ const PrtimesVpsNewsPage = () => {
               style={sourceLinkStyle}
               target="_blank"
             >
-              GMOインターネットの『ConoHa VPS byGMO』、GMOプライム・ストラテジーと協業し、「KUSANAGI」の上位エディションの提供を開始
+              GMOインターネットの『ConoHa VPS
+              byGMO』、GMOプライム・ストラテジーと協業し、「KUSANAGI」の上位エディションの提供を開始
             </a>
           </p>
         </article>
 
         <article style={sectionStyle}>
           <h2 style={{ fontSize: "1.3rem" }}>
-            2026年3月6日: ConoHa VPS byGMO が「Terraform ConoHa VPS Provider」を提供開始
+            2026年3月6日: ConoHa VPS byGMO が「Terraform ConoHa VPS
+            Provider」を提供開始
           </h2>
           <p style={{ color: "#4a5568", lineHeight: 1.85 }}>
-            GMOインターネットは、ConoHa VPS byGMO 向けに Terraform プロバイダーを提供開始しました。
+            GMOインターネットは、ConoHa VPS byGMO 向けに Terraform
+            プロバイダーを提供開始しました。
             これにより、手作業で行っていたサーバーやネットワーク設定をコードで管理しやすくなります。
           </p>
           <p style={{ color: "#4a5568", lineHeight: 1.85 }}>
-            ニュースとして重要なのは、国内VPSでも IaC の流れがさらに強まっていることです。
-            これまでクラウド寄りと思われていた Terraform 運用が、国内VPSの比較ポイントにも入り始めたと見られます。
+            ニュースとして重要なのは、国内VPSでも IaC
+            の流れがさらに強まっていることです。
+            これまでクラウド寄りと思われていた Terraform
+            運用が、国内VPSの比較ポイントにも入り始めたと見られます。
             開発チームや複数環境を持つサービスでは、再現性と自動化の面で価値が大きい動きです。
           </p>
           <p style={{ color: "#718096", lineHeight: 1.8 }}>
@@ -236,7 +259,8 @@ const PrtimesVpsNewsPage = () => {
               style={sourceLinkStyle}
               target="_blank"
             >
-              GMOインターネットの『ConoHa VPS byGMO』「Terraform ConoHa VPS Provider」を提供開始
+              GMOインターネットの『ConoHa VPS byGMO』「Terraform ConoHa VPS
+              Provider」を提供開始
             </a>
           </p>
         </article>

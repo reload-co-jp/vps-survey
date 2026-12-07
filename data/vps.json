@@ -134,7 +134,7 @@
     "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4B1MHK+CS83EA+D8Y+C9YHU",
     "affiliatePixelUrl": "https://www13.a8.net/0.gif?a8mat=4B1MHK+CS83EA+D8Y+C9YHU",
     "currency": "JPY",
-    "priceCheckedAt": "2026-06-04",
+    "priceCheckedAt": "2026-12-07",
     "campaigns": [],
     "plans": [
       {
@@ -233,7 +233,7 @@
     "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4B1MHK+CU0E7M+CO4+25F7IA",
     "affiliatePixelUrl": "https://www16.a8.net/0.gif?a8mat=4B1MHK+CU0E7M+CO4+25F7IA",
     "currency": "JPY",
-    "priceCheckedAt": "2026-10-17",
+    "priceCheckedAt": "2026-12-07",
     "campaigns": [],
     "plans": [
       {
@@ -254,7 +254,8 @@
         "memory": 4,
         "storage": 150,
         "traffic": "unlimited",
-        "billing": "monthly"
+        "billing": "monthly",
+        "newSignupSuspended": true
       },
       {
         "id": "xserver-8g",
@@ -264,7 +265,8 @@
         "memory": 8,
         "storage": 400,
         "traffic": "unlimited",
-        "billing": "monthly"
+        "billing": "monthly",
+        "newSignupSuspended": true
       },
       {
         "id": "xserver-16g",
@@ -274,7 +276,8 @@
         "memory": 16,
         "storage": 800,
         "traffic": "unlimited",
-        "billing": "monthly"
+        "billing": "monthly",
+        "newSignupSuspended": true
       },
       {
         "id": "xserver-32g",
@@ -284,7 +287,8 @@
         "memory": 32,
         "storage": 1600,
         "traffic": "unlimited",
-        "billing": "monthly"
+        "billing": "monthly",
+        "newSignupSuspended": true
       },
       {
         "id": "xserver-64g",
@@ -294,7 +298,8 @@
         "memory": 64,
         "storage": 2400,
         "traffic": "unlimited",
-        "billing": "monthly"
+        "billing": "monthly",
+        "newSignupSuspended": true
       }
     ]
   },
@@ -318,7 +323,7 @@
     "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4B1MHK+CRMNSI+5GDG+NTJWY",
     "affiliatePixelUrl": "https://www18.a8.net/0.gif?a8mat=4B1MHK+CRMNSI+5GDG+NTJWY",
     "currency": "JPY",
-    "priceCheckedAt": "2026-10-17",
+    "priceCheckedAt": "2026-12-07",
     "campaigns": [],
     "plans": [
       {
@@ -487,7 +492,7 @@
     "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4B1MHK+CSTJ02+7YE+NWRNM",
     "affiliatePixelUrl": "https://www19.a8.net/0.gif?a8mat=4B1MHK+CSTJ02+7YE+NWRNM",
     "currency": "JPY",
-    "priceCheckedAt": "2026-06-04",
+    "priceCheckedAt": "2026-12-07",
     "campaigns": [],
     "plans": [
       {
@@ -580,13 +585,16 @@
       "転送量が無制限",
       "複数台構成を組みやすい"
     ],
-    "cons": ["表示価格は12カ月契約ベース", "月額とは別にサーチャージがある"],
+    "cons": [
+      "表示価格は1カ月契約（長期契約ほど割安）",
+      "月額とは別にサーチャージがある"
+    ],
     "recommendedFor": ["安定重視のWeb運用", "社内システム", "国内向けサービス"],
     "officialUrl": "https://vps.gmocloud.com/vps2015/service/",
     "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BILSK+73EZAQ+2KX0+5YJRM",
     "affiliatePixelUrl": "https://www12.a8.net/0.gif?a8mat=4BILSK+73EZAQ+2KX0+5YJRM",
     "currency": "JPY",
-    "priceCheckedAt": "2026-06-04",
+    "priceCheckedAt": "2026-12-07",
     "campaigns": [],
     "plans": [
       {
@@ -673,7 +681,7 @@
     "recommendedFor": ["学習用サーバー", "開発環境", "小中規模Webサービス"],
     "officialUrl": "https://web.arena.ne.jp/indigo/price/",
     "currency": "JPY",
-    "priceCheckedAt": "2026-06-04",
+    "priceCheckedAt": "2026-12-07",
     "campaigns": [],
     "plans": [
       {
@@ -773,7 +781,7 @@
     "recommendedFor": ["Webサイト運用", "開発環境", "国内向けサービス"],
     "officialUrl": "https://www.onamae.com/server/vps/",
     "currency": "JPY",
-    "priceCheckedAt": "2026-06-04",
+    "priceCheckedAt": "2026-12-07",
     "campaigns": [],
     "plans": [
       {
@@ -849,14 +857,24 @@
     "cons": ["料金体系の理解に少し慣れが必要", "国内特化ではない"],
     "recommendedFor": ["PoC", "グローバル向け検証", "AWS入門"],
     "officialUrl": "https://aws.amazon.com/lightsail/",
-    "currency": "JPY",
-    "priceCheckedAt": "2026-06-04",
+    "currency": "USD",
+    "priceCheckedAt": "2026-12-07",
     "campaigns": [],
     "plans": [
       {
+        "id": "lightsail-512mb",
+        "name": "512MB",
+        "price": 5,
+        "cpu": 2,
+        "memory": 0.5,
+        "storage": 20,
+        "traffic": "1TB",
+        "billing": "monthly"
+      },
+      {
         "id": "lightsail-1g",
         "name": "1GB",
-        "price": 1050,
+        "price": 7,
         "cpu": 2,
         "memory": 1,
         "storage": 40,
@@ -866,7 +884,7 @@
       {
         "id": "lightsail-2g",
         "name": "2GB",
-        "price": 1800,
+        "price": 12,
         "cpu": 2,
         "memory": 2,
         "storage": 60,
@@ -876,7 +894,7 @@
       {
         "id": "lightsail-4g",
         "name": "4GB",
-        "price": 3600,
+        "price": 24,
         "cpu": 2,
         "memory": 4,
         "storage": 80,
@@ -960,7 +978,7 @@
     "recommendedFor": ["チーム開発", "短期検証", "海外ユーザー向けサービス"],
     "officialUrl": "https://www.digitalocean.com/",
     "currency": "USD",
-    "priceCheckedAt": "2026-06-04",
+    "priceCheckedAt": "2026-12-07",
     "campaigns": [],
     "plans": [
       {
@@ -999,7 +1017,7 @@
         "price": 63,
         "cpu": 2,
         "memory": 8,
-        "storage": null,
+        "storage": 25,
         "traffic": "要確認",
         "billing": "monthly"
       },
@@ -1009,7 +1027,7 @@
         "price": 126,
         "cpu": 4,
         "memory": 16,
-        "storage": null,
+        "storage": 50,
         "traffic": "要確認",
         "billing": "monthly"
       },
@@ -1019,7 +1037,7 @@
         "price": 42,
         "cpu": 2,
         "memory": 4,
-        "storage": null,
+        "storage": 25,
         "traffic": "要確認",
         "billing": "monthly"
       },
@@ -1029,7 +1047,7 @@
         "price": 84,
         "cpu": 4,
         "memory": 8,
-        "storage": null,
+        "storage": 50,
         "traffic": "要確認",
         "billing": "monthly"
       },
@@ -1039,7 +1057,7 @@
         "price": 84,
         "cpu": 2,
         "memory": 16,
-        "storage": null,
+        "storage": 50,
         "traffic": "要確認",
         "billing": "monthly"
       },
@@ -1049,7 +1067,7 @@
         "price": 168,
         "cpu": 4,
         "memory": 32,
-        "storage": null,
+        "storage": 100,
         "traffic": "要確認",
         "billing": "monthly"
       }

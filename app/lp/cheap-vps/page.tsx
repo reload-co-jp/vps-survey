@@ -51,7 +51,9 @@ export const metadata: Metadata = buildLpMetadata({
 const memoryTiers = [1, 2, 4].map((memory) => {
   const candidates = domesticServices
     .flatMap((service) => {
-      const plans = service.plans.filter((plan) => plan.memory >= memory)
+      const plans = service.plans.filter(
+        (plan) => !plan.newSignupSuspended && plan.memory >= memory
+      )
       return plans.length
         ? [{ service, plan: getLowestPricePlan({ ...service, plans }) }]
         : []

@@ -13,6 +13,8 @@ export type VpsPlan = {
   storage: number | null
   traffic: string
   billing: BillingType
+  /** 新規申し込みを停止中のプラン。おすすめ・最安の候補からは外す */
+  newSignupSuspended?: boolean
 }
 
 export type CurrencyType = "JPY" | "USD"
@@ -91,7 +93,7 @@ export const getCheapestPlanWithMemory = (
   minMemory: number
 ): VpsPlan | undefined =>
   [...service.plans]
-    .filter((plan) => plan.memory >= minMemory)
+    .filter((plan) => !plan.newSignupSuspended && plan.memory >= minMemory)
     .sort((left, right) => left.price - right.price)[0]
 
 export type SortKey = "price" | "spec" | "popular"

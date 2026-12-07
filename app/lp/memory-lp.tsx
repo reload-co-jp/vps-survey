@@ -2,11 +2,7 @@ import type { Metadata } from "next"
 import { FilteredVpsPage } from "../../components/filtered-vps-page"
 import type { RelatedLink } from "../../components/related-content"
 import { BulletList, Section, textStyle } from "../../components/ui"
-import {
-  formatPrice,
-  getAllServices,
-  latestCheckedMonth,
-} from "../../lib/vps"
+import { formatPrice, getAllServices, latestCheckedMonth } from "../../lib/vps"
 import { buildLpMetadata } from "./seo"
 
 type MemoryLpConfig = {
@@ -25,7 +21,7 @@ export const getMemoryRows = (memory: number) =>
   getAllServices()
     .flatMap((service) => {
       const plan = service.plans
-        .filter((item) => item.memory === memory)
+        .filter((item) => !item.newSignupSuspended && item.memory === memory)
         .sort((left, right) => left.price - right.price)[0]
       return plan ? [{ service, plan }] : []
     })

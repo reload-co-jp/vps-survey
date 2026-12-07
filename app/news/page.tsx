@@ -5,9 +5,13 @@ import { absoluteUrl, siteName } from "../../lib/site"
 
 export const metadata: Metadata = {
   title: "ニュース一覧",
-  description:
-    "VPSに関するニュースやリリースまとめを読める一覧ページです。",
-  keywords: ["VPS ニュース", "VPS リリース", "VPS 最新情報", "VPS キャンペーン"],
+  description: "VPSに関するニュースやリリースまとめを読める一覧ページです。",
+  keywords: [
+    "VPS ニュース",
+    "VPS リリース",
+    "VPS 最新情報",
+    "VPS キャンペーン",
+  ],
   alternates: {
     canonical: "/news/",
   },
@@ -136,7 +140,14 @@ const NewsPage = () => {
           >
             News
           </span>
-          <h1 style={{ fontSize: "clamp(1.75rem, 4vw, 2.75rem)", fontWeight: 700, lineHeight: 1.2, color: "#1a202c" }}>
+          <h1
+            style={{
+              fontSize: "clamp(1.75rem, 4vw, 2.75rem)",
+              fontWeight: 700,
+              lineHeight: 1.2,
+              color: "#1a202c",
+            }}
+          >
             VPSのニュース一覧
           </h1>
           <p style={{ color: "#4a5568", lineHeight: 1.9, maxWidth: 760 }}>
@@ -149,7 +160,8 @@ const NewsPage = () => {
         style={{
           display: "grid",
           gap: "1rem",
-          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
+          gridTemplateColumns:
+            "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
         }}
       >
         {newsItems.map((item) => (
@@ -159,7 +171,7 @@ const NewsPage = () => {
               background: "#ffffff",
               border: "1px solid #e2e8f0",
               borderRadius: 12,
-  boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
+              boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
               display: "grid",
               gap: "0.85rem",
               padding: "clamp(1rem, 3vw, 1.25rem)",
@@ -178,8 +190,12 @@ const NewsPage = () => {
             >
               {item.category}
             </span>
-            <h2 style={{ fontSize: "1.2rem", lineHeight: 1.4 }}>{item.title}</h2>
-            <p style={{ color: "#718096", lineHeight: 1.8 }}>{item.description}</p>
+            <h2 style={{ fontSize: "1.2rem", lineHeight: 1.4 }}>
+              {item.title}
+            </h2>
+            <p style={{ color: "#718096", lineHeight: 1.8 }}>
+              {item.description}
+            </p>
             <Link
               href={item.href}
               style={{

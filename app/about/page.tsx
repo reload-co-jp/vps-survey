@@ -164,8 +164,7 @@ const AboutPage = () => {
             本サイトの運営会社は <strong>Reload, Inc.</strong> です。
           </p>
           <p style={{ color: "#4a5568", lineHeight: 1.85 }}>
-            会社サイト:
-            {" "}
+            会社サイト:{" "}
             <a
               href={companyUrl}
               rel="noopener noreferrer"

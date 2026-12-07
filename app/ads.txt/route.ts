@@ -7,6 +7,6 @@ export const GET = () => {
     `google.com, ${googleAdsenseClient}, DIRECT, f08c47fec0942fa0\n`,
     {
       headers: { "content-type": "text/plain; charset=utf-8" },
-    },
+    }
   )
 }

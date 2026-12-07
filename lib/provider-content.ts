@@ -377,6 +377,7 @@ const contents: Record<string, ProviderContent> = {
       "月額500円前後の最安クラスで始めたい人（最小は2GBプラン）",
       "海外リージョンにサーバーを置きたい人",
       "時間課金で短時間だけ使いたい人",
+      "4GB以上のプランを新しく契約したい人（2026年12月時点で新規受付停止中）",
     ],
     useCaseGuide: [
       {
@@ -385,20 +386,22 @@ const contents: Record<string, ProviderContent> = {
         reason:
           "最小プランでもメモリ2GBあり、WebサーバーとDBの同居に対応しやすい構成です。",
       },
+    ],
+    sections: [
       {
-        useCase: "ゲームサーバー・中規模サービス",
-        planId: "xserver-4g",
-        reason:
-          "4vCPU・4GB・150GBで、同時接続が増える用途にも余裕を持たせられます。",
-      },
-      {
-        useCase: "データの多い本番運用",
-        planId: "xserver-8g",
-        reason:
-          "ストレージ400GBで、DBやファイルが増えていくサービスに向きます。",
+        heading: "4GB以上のプランは新規受付を停止中",
+        paragraphs: [
+          "2026年12月7日に当サイトが公式サイトを確認した時点で、XServer VPSは4GB以上のプランの新規申し込みを一時停止しています。公式サイトでは、4GB以上の構成は同社の「XServer VPSクラウド」で提供すると案内されています。",
+          "料金表には参考として4GB以上のプランも掲載していますが、新しく契約できるのは2GBプランのみです。4GB以上が必要な場合は、他社VPSの同じメモリ帯のプランもあわせて比較してください。",
+        ],
       },
     ],
     faqs: [
+      {
+        question: "XServer VPSの4GB以上のプランは申し込めますか？",
+        answer:
+          "2026年12月7日時点では、4GB以上のプランは新規受付が一時停止されています。公式サイトでは4GB以上の構成をXServer VPSクラウドで提供すると案内しています。",
+      },
       {
         question: "XServer VPSの料金はいくらですか？",
         answer:
@@ -416,7 +419,7 @@ const contents: Record<string, ProviderContent> = {
       { href: "/use-cases/minecraft/", label: "Minecraftサーバー向けVPS比較" },
       { href: "/use-cases/wordpress/", label: "WordPress向けVPS比較" },
     ],
-    updatedAt: "2026-11-26",
+    updatedAt: "2026-12-07",
   },
 }
 
