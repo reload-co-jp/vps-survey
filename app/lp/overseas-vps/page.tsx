@@ -1,27 +1,21 @@
 import type { Metadata } from "next"
+import { AffiliateAlternatives } from "../../../components/affiliate-alternatives"
 import { FilteredVpsPage } from "../../../components/filtered-vps-page"
-import { BulletList, Section, textStyle } from "../../../components/ui"
-import { getAllServices, getLowestPricePlan } from "../../../lib/vps"
-import { buildLpMetadata } from "../seo"
+import {
+  BulletList,
+  JsonLd,
+  Section,
+  h3Style,
+  textStyle,
+} from "../../../components/ui"
+import {
+  formatPrice,
+  getAllServices,
+  getLowestPricePlan,
+} from "../../../lib/vps"
+import { buildFaqJsonLd, buildLpMetadata } from "../seo"
 
 const path = "/lp/overseas-vps/"
-const title =
-  "海外VPS比較｜Amazon Lightsail・DigitalOcean・Linodeの料金とスペック"
-
-export const metadata: Metadata = buildLpMetadata({
-  title,
-  description:
-    "海外事業者のVPS（Amazon Lightsail、DigitalOcean、Linode）を料金・CPU・メモリで比較。国内VPSとの違い、ドル建て料金の注意点、向いている用途を解説します。",
-  ogDescription: "海外VPSの料金・スペックと国内VPSとの違いを比較。",
-  path,
-  keywords: [
-    "海外VPS 比較",
-    "海外 VPS おすすめ",
-    "DigitalOcean 料金",
-    "Lightsail 料金",
-    "Linode 料金",
-  ],
-})
 
 const rows = getAllServices()
   .filter((service) => service.region === "GLOBAL")
@@ -34,10 +28,68 @@ const rows = getAllServices()
         : 1
   )
 
+// 検索クエリ「海外VPS おすすめ」「VPS 格安 海外」「海外VPS 日本リージョン」「海外 KVM VPS」に対応
+const title =
+  "海外VPSおすすめ3社比較【2026年】格安プラン・東京リージョン・KVM対応で選ぶ"
+
+const tokyoRegion: Record<string, string> = {
+  "aws-lightsail": "あり（東京）",
+  linode: "あり（東京・大阪）",
+  digitalocean: "なし（最寄りはシンガポール）",
+}
+
+const faqs = [
+  {
+    question: "日本（東京）リージョンがある海外VPSはどれですか？",
+    answer:
+      "当サイト掲載の海外VPSでは、Amazon Lightsailが東京リージョン、Linodeが東京・大阪リージョンを提供しています。DigitalOceanには日本リージョンがなく、日本から近いのはシンガポールです。",
+  },
+  {
+    question: "海外VPSは日本から使うと遅いですか？",
+    answer:
+      "サーバーを米国や欧州に置くと、日本からの通信は往復の遅延が大きくなります。日本の利用者向けなら、海外VPSでも東京・大阪リージョンを選ぶか、国内VPSを選ぶと遅延を抑えられます。",
+  },
+  {
+    question: "KVMで仮想化された海外VPSはありますか？",
+    answer:
+      "LinodeとDigitalOceanはKVMによる仮想化を採用しており、独自カーネルやDockerなどを使った構成も組みやすいです。",
+  },
+  {
+    question: "海外VPSで一番安いのはどれですか？",
+    answer: `当サイト掲載データでは、${rows
+      .map(
+        ({ service, plan }) =>
+          `${service.name}が月${formatPrice(service, plan.price)}から`
+      )
+      .join("、")}です。ドル建ての料金は為替レートで円の支払額が変わります。`,
+  },
+]
+
+export const metadata: Metadata = buildLpMetadata({
+  title,
+  description:
+    "海外VPSのおすすめ3社（Amazon Lightsail・DigitalOcean・Linode）を最安プランの料金・CPU・メモリで比較。東京リージョンの有無、KVM対応、日本から使うと遅いのか、ドル建て料金の注意点まで解説します。",
+  ogDescription:
+    "海外VPS3社の料金と東京リージョンの有無を比較。日本から使う際の注意点も解説。",
+  path,
+  keywords: [
+    "海外VPS",
+    "海外VPS 比較",
+    "海外VPS おすすめ",
+    "VPS 格安 海外",
+    "海外VPS 日本リージョン",
+    "海外 KVM VPS",
+    "DigitalOcean 料金",
+    "Lightsail 料金",
+    "Linode 料金",
+  ],
+})
+
 const OverseasVpsPage = () => (
   <FilteredVpsPage
+    beforeTable={<JsonLd data={buildFaqJsonLd(faqs)} />}
     breadcrumbs={[{ name: "海外VPS比較", path }]}
-    h1="海外VPS比較｜料金・スペックと国内VPSとの違い"
+    h1="海外VPSおすすめ比較｜料金・東京リージョンの有無と国内VPSとの違い"
     lead={
       <p>
         当サイトで掲載している海外事業者のVPS
@@ -85,6 +137,30 @@ const OverseasVpsPage = () => (
         </a>
         から選ぶ方が料金・遅延の両面で有利な場合が多いです。
       </p>
+    </Section>
+    <Section id="tokyo-region" title="日本（東京）リージョンがある海外VPS">
+      <BulletList
+        items={rows.map(
+          ({ service }) =>
+            `${service.name}：${tokyoRegion[service.id] ?? "公式サイトで確認してください"}`
+        )}
+      />
+      <p style={textStyle}>
+        日本の利用者向けに海外VPSを使う場合は、東京・大阪リージョンを選べるサービスにすると通信の遅延を抑えられます。
+      </p>
+    </Section>
+    <AffiliateAlternatives
+      description="利用者の多くが日本国内にいるサイトやサービスなら、国内リージョンのVPSは通信の遅延が小さく、円建てで為替の影響も受けません。日本語サポートも受けられます。メモリ2GB以上のプランがある国内VPSを安い順に並べました。"
+      memory={2}
+      title="日本向けのサイトなら国内VPSも比較"
+    />
+    <Section id="faq" title="海外VPSのよくある質問">
+      {faqs.map((faq) => (
+        <div key={faq.question}>
+          <h3 style={h3Style}>{faq.question}</h3>
+          <p style={textStyle}>{faq.answer}</p>
+        </div>
+      ))}
     </Section>
   </FilteredVpsPage>
 )

@@ -13,13 +13,18 @@ const footerLpLinks = [
   { href: "/lp/cheap-vps/", label: "格安VPS比較" },
   { href: "/lp/domestic-vps/", label: "国内VPS比較" },
   { href: "/lp/overseas-vps/", label: "海外VPS比較" },
+  { href: "/lp/memory-1gb/", label: "メモリ1GB VPS比較" },
   { href: "/lp/memory-2gb/", label: "メモリ2GB VPS比較" },
+  { href: "/lp/memory-4gb/", label: "メモリ4GB VPS比較" },
+  { href: "/lp/memory-8gb/", label: "メモリ8GB VPS比較" },
   { href: "/lp/conoha/", label: "ConoHa VPS" },
   { href: "/lp/sakura/", label: "さくらのVPS" },
   { href: "/lp/shin-vps/", label: "シンVPS" },
 ]
 const footerGuideLinks = [
   { href: "/use-cases/", label: "用途別VPS比較" },
+  { href: "/compare/", label: "VPS 1対1比較" },
+  { href: "/price-history/", label: "VPS料金推移・値上げ履歴" },
   {
     href: "/storage/object-storage-comparison/",
     label: "オブジェクトストレージ比較",

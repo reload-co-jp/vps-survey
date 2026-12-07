@@ -39,13 +39,17 @@ const entryGroups = [
     title: "料金から探す",
     links: [
       { href: "/lp/cheap-vps/", label: "格安VPS比較（最安プラン順）" },
+      { href: "/price-history/", label: "VPS料金推移・値上げ履歴" },
       { href: "#vps-compare", label: "価格帯で絞り込んで比較" },
     ],
   },
   {
     title: "スペックから探す",
     links: [
+      { href: "/lp/memory-1gb/", label: "メモリ1GBのVPS比較" },
       { href: "/lp/memory-2gb/", label: "メモリ2GBのVPS比較" },
+      { href: "/lp/memory-4gb/", label: "メモリ4GBのVPS比較" },
+      { href: "/lp/memory-8gb/", label: "メモリ8GBのVPS比較" },
       { href: "#vps-compare", label: "CPU・メモリで絞り込む" },
     ],
   },
@@ -56,6 +60,20 @@ const entryGroups = [
       { href: "/use-cases/wordpress/", label: "WordPress向けVPS" },
       { href: "/use-cases/minecraft/", label: "Minecraft向けVPS" },
       { href: "/use-cases/vpn/", label: "VPN向けVPS" },
+    ],
+  },
+  {
+    title: "2社を比べる",
+    links: [
+      {
+        href: "/compare/conoha-vs-xserver/",
+        label: "ConoHa VPS vs XServer VPS",
+      },
+      {
+        href: "/compare/xserver-vs-shin-vps/",
+        label: "XServer VPS vs シンVPS",
+      },
+      { href: "/compare/", label: "1対1比較の一覧" },
     ],
   },
   {

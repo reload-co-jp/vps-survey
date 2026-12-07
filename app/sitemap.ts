@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next"
 import { getAllArticles } from "../lib/articles"
+import { getAllPairs } from "../lib/compare"
 import { getAllNews } from "../lib/news"
+import { getAllCheckDates } from "../lib/price-history"
 import { lastModified, siteUrl } from "../lib/site"
 import { getAllUseCases } from "../lib/use-cases"
 import { getAllServices } from "../lib/vps"
@@ -10,7 +12,10 @@ const lpPages = [
   "cheap-vps",
   "domestic-vps",
   "overseas-vps",
+  "memory-1gb",
   "memory-2gb",
+  "memory-4gb",
+  "memory-8gb",
   "conoha",
   "sakura",
   "shin-vps",
@@ -86,6 +91,24 @@ const sitemap = (): MetadataRoute.Sitemap => {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
+    {
+      url: `${siteUrl}/compare/`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    },
+    ...getAllPairs().map((pair) => ({
+      url: `${siteUrl}/compare/${pair.slug}/`,
+      lastModified: `${[pair.left.priceCheckedAt, pair.right.priceCheckedAt].sort().at(-1)}T00:00:00+09:00`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    {
+      url: `${siteUrl}/price-history/`,
+      lastModified: `${getAllCheckDates().at(-1)}T00:00:00+09:00`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    },
     {
       url: `${siteUrl}/storage/object-storage-comparison/`,
       lastModified: "2026-11-26T00:00:00+09:00",

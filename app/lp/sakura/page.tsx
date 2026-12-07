@@ -10,7 +10,7 @@ import { PrDisclosure } from "../../../components/affiliate-link"
 import { getOutboundUrl, getServiceById } from "../../../lib/vps"
 
 const pageTitle =
-  "2026年版 さくらのVPS完全ガイド | 安定性で選ぶなら老舗の国内VPS"
+  "さくらのVPSのおすすめプランと料金【2026年版】月643円〜の選び方ガイド"
 const pageDescription =
   "さくらのVPSは月643円から使える国内老舗VPS。情報量の多さ・安定した国内データセンター・学習や検証に向く価格帯を徹底解説します。"
 const publishedAt = "2026-04-18T09:00:00+09:00"

@@ -69,7 +69,9 @@ const UseCasePage = async ({ params }: Props) => {
       const plan = service.plans
         .filter(
           (item) =>
-            item.memory >= useCase.minMemory && item.cpu >= useCase.minCpu
+            !item.newSignupSuspended &&
+            item.memory >= useCase.minMemory &&
+            item.cpu >= useCase.minCpu
         )
         .sort((left, right) => left.price - right.price)[0]
       return plan ? [{ service, plan }] : []

@@ -6,6 +6,7 @@ import {
   formatStorageLabel,
   getAllServices,
   getLowestPricePlan,
+  latestCheckedMonth,
 } from "../../../lib/vps"
 import {
   buildArticleJsonLd,
@@ -15,16 +16,26 @@ import {
 } from "../seo"
 
 const pagePath = "/lp/cheap-vps/"
-const pageTitle = "格安VPS比較 | 国内の安いVPSを月額料金・メモリ別に一覧比較"
-const pageDescription =
-  "国内の格安VPSを最安プランの月額料金順に比較。ConoHa VPS、さくらのVPS、シンVPS、KAGOYA CLOUD VPS、WebARENA Indigoなどの最安値を、メモリ1GB・2GB・4GB別にも整理しています。"
+// ponytail: 国内のみ。海外は通貨混在(USD/円)のため除外、通貨フィールド追加時に対象拡大
+const domesticServices = getAllServices().filter(
+  (service) => service.region === "JP"
+)
+
+const cheapestByService = domesticServices
+  .map((service) => ({ service, plan: getLowestPricePlan(service) }))
+  .sort((left, right) => left.plan.price - right.plan.price)
+
+const minPrice = `¥${cheapestByService[0].plan.price.toLocaleString("ja-JP")}`
+const pageTitle = `格安VPS比較【${latestCheckedMonth(
+  domesticServices.map((service) => service.priceCheckedAt)
+)}】月${minPrice}〜 国内の安いVPSをメモリ別に一覧`
+const pageDescription = `国内の格安VPSは月${minPrice}から。ConoHa VPS、さくらのVPS、シンVPS、KAGOYA CLOUD VPS、WebARENA Indigoなど${cheapestByService.length}社を最安プランの月額料金順に比較し、メモリ1GB・2GB・4GB別の最安値も整理しています。`
 const publishedAt = "2026-10-17T09:00:00+09:00"
 
 export const metadata: Metadata = buildLpMetadata({
   title: pageTitle,
   description: pageDescription,
-  ogDescription:
-    "国内の安いVPSを最安プラン順に比較。メモリ1GB・2GB・4GB別の最安値もまとめています。",
+  ogDescription: `国内の安いVPSを最安プラン順に比較。最安は月${minPrice}〜、メモリ1GB・2GB・4GB別の最安値もまとめています。`,
   path: pagePath,
   keywords: [
     "格安VPS",
@@ -37,19 +48,12 @@ export const metadata: Metadata = buildLpMetadata({
   ],
 })
 
-// ponytail: 国内のみ。海外は通貨混在(USD/円)のため除外、通貨フィールド追加時に対象拡大
-const domesticServices = getAllServices().filter(
-  (service) => service.region === "JP"
-)
-
-const cheapestByService = domesticServices
-  .map((service) => ({ service, plan: getLowestPricePlan(service) }))
-  .sort((left, right) => left.plan.price - right.plan.price)
-
 const memoryTiers = [1, 2, 4].map((memory) => {
   const candidates = domesticServices
     .flatMap((service) => {
-      const plans = service.plans.filter((plan) => plan.memory >= memory)
+      const plans = service.plans.filter(
+        (plan) => !plan.newSignupSuspended && plan.memory >= memory
+      )
       return plans.length
         ? [{ service, plan: getLowestPricePlan({ ...service, plans }) }]
         : []
@@ -288,6 +292,12 @@ const CheapVpsPage = () => {
                   </li>
                 ))}
               </ol>
+              <Link
+                href={`/lp/memory-${memory}gb/`}
+                style={{ color: "#3EA8FF", fontSize: "0.9rem" }}
+              >
+                メモリ{memory}GBのVPSを全社比較 →
+              </Link>
             </article>
           ))}
         </div>

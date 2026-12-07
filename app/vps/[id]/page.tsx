@@ -6,7 +6,10 @@ import {
   AffiliatePixel,
   PrDisclosure,
 } from "../../../components/affiliate-link"
+import { AffiliateAlternatives } from "../../../components/affiliate-alternatives"
 import { TrackOnMount } from "../../../components/analytics-listener"
+import { getPairsForService } from "../../../lib/compare"
+import { FloatingCta } from "../../../components/floating-cta"
 import { Breadcrumbs } from "../../../components/breadcrumbs"
 import { PriceComparisonTable } from "../../../components/price-comparison-table"
 import { ServiceIcon } from "../../../components/service-icon"
@@ -70,8 +73,10 @@ export const generateStaticParams = () =>
 const getSeo = (service: VpsService) => {
   const content = getProviderContent(service.id)
   const lowest = getLowestPricePlan(service)
-  const title = content?.seoTitle ?? `${service.name}の料金・評判・スペック比較`
-  const description = `${service.name}の料金は月額${formatPrice(service, lowest.price)}から（${formatPriceCheckedAt(service)}確認）。全${service.plans.length}プランのスペック、他社VPSとの料金比較、メリット・デメリット、おすすめ用途を解説します。`
+  const price = formatPrice(service, lowest.price)
+  // 検索結果で目に入る前半に「料金・評判」と最安値を置く
+  const title = `${content?.seoName ?? service.name}の料金・評判｜月${price}〜・全${service.plans.length}プランを他社と比較`
+  const description = `${service.name}の料金は月額${price}から（${formatPriceCheckedAt(service)}確認）。全${service.plans.length}プランのスペック一覧、他社VPSとの料金比較、評判で挙がりやすいメリット・デメリット、用途別のおすすめプランをまとめています。`
   return { title, description }
 }
 
@@ -184,6 +189,13 @@ const VpsDetailPage = async ({ params }: Props) => {
     },
   ]
 
+  // 提携リンクのないサービスのページでは、同じメモリ帯の提携先国内VPSを比較候補として出す
+  const showAlternatives = !hasAffiliate(service)
+  const versusPairs = getPairsForService(service.id)
+  const alternativesMemory = service.plans.some((plan) => plan.memory === 2)
+    ? 2
+    : Math.max(1, Math.ceil(lowestPricePlan.memory))
+
   const toc: TocItem[] = [
     { id: "features", label: `${service.name}の特徴・おすすめポイント` },
     { id: "pricing", label: "料金プラン一覧・スペック比較" },
@@ -191,6 +203,9 @@ const VpsDetailPage = async ({ params }: Props) => {
       id: `topic-${index + 1}`,
       label: section.heading,
     })),
+    ...(showAlternatives
+      ? [{ id: "alternatives", label: "あわせて比較したい国内VPS" }]
+      : []),
     { id: "campaign", label: "キャンペーン情報" },
     { id: "compare", label: "他社VPSとの料金比較" },
     { id: "pros-cons", label: "メリット・デメリット" },
@@ -378,6 +393,18 @@ const VpsDetailPage = async ({ params }: Props) => {
                 <tr key={plan.id}>
                   <th scope="row" style={{ ...tdStyle, fontWeight: 600 }}>
                     {plan.name}
+                    {plan.newSignupSuspended ? (
+                      <span
+                        style={{
+                          color: "#b91c1c",
+                          display: "block",
+                          fontSize: "0.72rem",
+                          fontWeight: 600,
+                        }}
+                      >
+                        新規受付停止中
+                      </span>
+                    ) : null}
                   </th>
                   <td style={{ ...tdStyle, color: "#c2410c", fontWeight: 700 }}>
                     {formatPrice(service, plan.price)}
@@ -397,6 +424,14 @@ const VpsDetailPage = async ({ params }: Props) => {
         <p style={noteStyle}>
           料金は当サイトが{checkedAt}
           時点で確認した公式サイトの掲載額です。契約期間・支払い方法・キャンペーンにより実際の支払額は変わる場合があります。
+        </p>
+        <p style={noteStyle}>
+          <Link
+            href={`/price-history/#history-${service.id}`}
+            style={linkStyle}
+          >
+            {service.name}の料金推移・値上げ履歴を見る →
+          </Link>
         </p>
         <CtaBox note="リンク先：公式サイトの料金・プランページ">
           <AffiliateLink
@@ -427,6 +462,23 @@ const VpsDetailPage = async ({ params }: Props) => {
           ) : null}
         </Section>
       ))}
+
+      {showAlternatives ? (
+        <AffiliateAlternatives
+          description={
+            service.region === "JP"
+              ? `${service.name}とあわせて検討できる、メモリ${formatMemoryLabel(alternativesMemory)}以上のプランがある国内VPSです。料金・CPU・ストレージを並べて確認できます。`
+              : `日本国内の利用者向けのサイトやサービスなら、国内リージョンのVPSは通信の遅延が小さく、円建てで為替の影響も受けません。メモリ${formatMemoryLabel(alternativesMemory)}以上のプランがある国内VPSを安い順に並べました。`
+          }
+          excludeId={service.id}
+          memory={alternativesMemory}
+          title={
+            service.region === "JP"
+              ? `${service.name}とあわせて比較したい国内VPS`
+              : "日本向けなら国内VPSも比較"
+          }
+        />
+      ) : null}
 
       <Section id="campaign" title={`${service.name}のキャンペーン情報`}>
         {activeCampaigns.length ? (
@@ -624,6 +676,32 @@ const VpsDetailPage = async ({ params }: Props) => {
         id="related"
         title={`${service.name}と比較したいVPS・関連ページ`}
       >
+        {versusPairs.length ? (
+          <div style={{ display: "grid", gap: "0.4rem" }}>
+            <h3 style={h3Style}>{service.name}と1対1で比較</h3>
+            <ul
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "0.5rem 1rem",
+                listStyle: "none",
+                padding: 0,
+              }}
+            >
+              {versusPairs.map((pair) => {
+                const other =
+                  pair.left.id === service.id ? pair.right : pair.left
+                return (
+                  <li key={pair.slug}>
+                    <Link href={`/compare/${pair.slug}/`} style={linkStyle}>
+                      {service.name} vs {other.name}
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        ) : null}
         <div style={responsiveGrid("220px")}>
           {relatedServices.map((item) => {
             const plan = getLowestPricePlan(item)
@@ -700,6 +778,21 @@ const VpsDetailPage = async ({ params }: Props) => {
           他のVPSと比較する →
         </Link>
       </section>
+
+      {hasAffiliate(service) ? (
+        <FloatingCta
+          label={`${service.name} 月${formatPrice(service, lowestPricePlan.price)}〜`}
+        >
+          <AffiliateLink
+            placement="floating_cta"
+            planName={lowestPricePlan.name}
+            service={service}
+            variant="compact"
+          >
+            公式サイトを見る
+          </AffiliateLink>
+        </FloatingCta>
+      ) : null}
     </div>
   )
 }

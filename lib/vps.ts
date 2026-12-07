@@ -13,6 +13,8 @@ export type VpsPlan = {
   storage: number | null
   traffic: string
   billing: BillingType
+  /** 新規申し込みを停止中のプラン。おすすめ・最安の候補からは外す */
+  newSignupSuspended?: boolean
 }
 
 export type CurrencyType = "JPY" | "USD"
@@ -68,6 +70,12 @@ export const formatPriceCheckedAt = (service: VpsService) => {
   return `${year}年${month}月${day}日`
 }
 
+/** 料金確認日のうち最新の年月（タイトルの鮮度表示用。実際の確認日に基づく） */
+export const latestCheckedMonth = (dates: string[]) => {
+  const [year, month] = [...dates].sort().at(-1)!.split("-").map(Number)
+  return `${year}年${month}月`
+}
+
 export const formatMemoryLabel = (memory: number) =>
   memory < 1 ? `${Math.round(memory * 1024)}MB` : `${memory}GB`
 
@@ -85,7 +93,7 @@ export const getCheapestPlanWithMemory = (
   minMemory: number
 ): VpsPlan | undefined =>
   [...service.plans]
-    .filter((plan) => plan.memory >= minMemory)
+    .filter((plan) => !plan.newSignupSuspended && plan.memory >= minMemory)
     .sort((left, right) => left.price - right.price)[0]
 
 export type SortKey = "price" | "spec" | "popular"

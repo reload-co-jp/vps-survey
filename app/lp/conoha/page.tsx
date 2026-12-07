@@ -10,7 +10,7 @@ import { PrDisclosure } from "../../../components/affiliate-link"
 import { getOutboundUrl, getServiceById } from "../../../lib/vps"
 
 const pageTitle =
-  "2026年版 ConoHa VPS完全ガイド | 初めてのVPSに迷ったら定番の国内VPS"
+  "ConoHa VPSのおすすめプランと料金【2026年版】月460円〜の選び方ガイド"
 const pageDescription =
   "ConoHa VPSは月460円から使える初心者向け国内VPS。管理画面のわかりやすさ・時間課金・充実サポートの特徴を徹底解説します。"
 const publishedAt = "2026-04-18T09:00:00+09:00"

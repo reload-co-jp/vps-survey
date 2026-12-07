@@ -1,0 +1,1131 @@
+{
+  "observations": [
+    {
+      "serviceId": "aws-lightsail",
+      "checkedAt": "2026-06-04",
+      "currency": "JPY",
+      "plans": [
+        {
+          "id": "lightsail-1g",
+          "name": "1GB",
+          "memory": 1,
+          "cpu": 2,
+          "price": 1050
+        },
+        {
+          "id": "lightsail-2g",
+          "name": "2GB",
+          "memory": 2,
+          "cpu": 2,
+          "price": 1800
+        },
+        {
+          "id": "lightsail-4g",
+          "name": "4GB",
+          "memory": 4,
+          "cpu": 2,
+          "price": 3600
+        }
+      ]
+    },
+    {
+      "serviceId": "aws-lightsail",
+      "checkedAt": "2026-12-07",
+      "currency": "USD",
+      "plans": [
+        {
+          "id": "lightsail-512mb",
+          "name": "512MB",
+          "memory": 0.5,
+          "cpu": 2,
+          "price": 5
+        },
+        {
+          "id": "lightsail-1g",
+          "name": "1GB",
+          "memory": 1,
+          "cpu": 2,
+          "price": 7
+        },
+        {
+          "id": "lightsail-2g",
+          "name": "2GB",
+          "memory": 2,
+          "cpu": 2,
+          "price": 12
+        },
+        {
+          "id": "lightsail-4g",
+          "name": "4GB",
+          "memory": 4,
+          "cpu": 2,
+          "price": 24
+        }
+      ]
+    },
+    {
+      "serviceId": "conoha",
+      "checkedAt": "2026-10-17",
+      "currency": "JPY",
+      "plans": [
+        {
+          "id": "conoha-512mb",
+          "name": "512MB",
+          "memory": 0.5,
+          "cpu": 1,
+          "price": 460
+        },
+        {
+          "id": "conoha-1g",
+          "name": "1GB",
+          "memory": 1,
+          "cpu": 2,
+          "price": 763
+        },
+        {
+          "id": "conoha-2g",
+          "name": "2GB",
+          "memory": 2,
+          "cpu": 3,
+          "price": 1259
+        },
+        {
+          "id": "conoha-4g",
+          "name": "4GB",
+          "memory": 4,
+          "cpu": 4,
+          "price": 2189
+        },
+        {
+          "id": "conoha-12g",
+          "name": "12GB",
+          "memory": 12,
+          "cpu": 6,
+          "price": 4389
+        },
+        {
+          "id": "conoha-24g",
+          "name": "24GB",
+          "memory": 24,
+          "cpu": 8,
+          "price": 9746
+        },
+        {
+          "id": "conoha-48g",
+          "name": "48GB",
+          "memory": 48,
+          "cpu": 12,
+          "price": 22099
+        },
+        {
+          "id": "conoha-96g",
+          "name": "96GB",
+          "memory": 96,
+          "cpu": 24,
+          "price": 44198
+        },
+        {
+          "id": "conoha-128g",
+          "name": "128GB",
+          "memory": 128,
+          "cpu": 40,
+          "price": 58927
+        }
+      ]
+    },
+    {
+      "serviceId": "digitalocean",
+      "checkedAt": "2026-06-04",
+      "currency": "USD",
+      "plans": [
+        {
+          "id": "do-basic-512mb",
+          "name": "Basic 512MB",
+          "memory": 0.5,
+          "cpu": 1,
+          "price": 4
+        },
+        {
+          "id": "do-basic-1gb",
+          "name": "Basic 1GB",
+          "memory": 1,
+          "cpu": 1,
+          "price": 6
+        },
+        {
+          "id": "do-basic-2gb",
+          "name": "Basic 2GB",
+          "memory": 2,
+          "cpu": 1,
+          "price": 12
+        },
+        {
+          "id": "do-gp-8gb",
+          "name": "General Purpose 8GB",
+          "memory": 8,
+          "cpu": 2,
+          "price": 63
+        },
+        {
+          "id": "do-gp-16gb",
+          "name": "General Purpose 16GB",
+          "memory": 16,
+          "cpu": 4,
+          "price": 126
+        },
+        {
+          "id": "do-cpu-4gb",
+          "name": "CPU Optimized 4GB",
+          "memory": 4,
+          "cpu": 2,
+          "price": 42
+        },
+        {
+          "id": "do-cpu-8gb",
+          "name": "CPU Optimized 8GB",
+          "memory": 8,
+          "cpu": 4,
+          "price": 84
+        },
+        {
+          "id": "do-memory-16gb",
+          "name": "Memory Optimized 16GB",
+          "memory": 16,
+          "cpu": 2,
+          "price": 84
+        },
+        {
+          "id": "do-memory-32gb",
+          "name": "Memory Optimized 32GB",
+          "memory": 32,
+          "cpu": 4,
+          "price": 168
+        }
+      ]
+    },
+    {
+      "serviceId": "digitalocean",
+      "checkedAt": "2026-12-07",
+      "currency": "USD",
+      "plans": [
+        {
+          "id": "do-basic-512mb",
+          "name": "Basic 512MB",
+          "memory": 0.5,
+          "cpu": 1,
+          "price": 4
+        },
+        {
+          "id": "do-basic-1gb",
+          "name": "Basic 1GB",
+          "memory": 1,
+          "cpu": 1,
+          "price": 6
+        },
+        {
+          "id": "do-basic-2gb",
+          "name": "Basic 2GB",
+          "memory": 2,
+          "cpu": 1,
+          "price": 12
+        },
+        {
+          "id": "do-gp-8gb",
+          "name": "General Purpose 8GB",
+          "memory": 8,
+          "cpu": 2,
+          "price": 63
+        },
+        {
+          "id": "do-gp-16gb",
+          "name": "General Purpose 16GB",
+          "memory": 16,
+          "cpu": 4,
+          "price": 126
+        },
+        {
+          "id": "do-cpu-4gb",
+          "name": "CPU Optimized 4GB",
+          "memory": 4,
+          "cpu": 2,
+          "price": 42
+        },
+        {
+          "id": "do-cpu-8gb",
+          "name": "CPU Optimized 8GB",
+          "memory": 8,
+          "cpu": 4,
+          "price": 84
+        },
+        {
+          "id": "do-memory-16gb",
+          "name": "Memory Optimized 16GB",
+          "memory": 16,
+          "cpu": 2,
+          "price": 84
+        },
+        {
+          "id": "do-memory-32gb",
+          "name": "Memory Optimized 32GB",
+          "memory": 32,
+          "cpu": 4,
+          "price": 168
+        }
+      ]
+    },
+    {
+      "serviceId": "gmo-cloud",
+      "checkedAt": "2026-06-04",
+      "currency": "JPY",
+      "plans": [
+        {
+          "id": "gmo-1gb",
+          "name": "1GB",
+          "memory": 1,
+          "cpu": 2,
+          "price": 1078
+        },
+        {
+          "id": "gmo-2gb",
+          "name": "2GB",
+          "memory": 2,
+          "cpu": 3,
+          "price": 1628
+        },
+        {
+          "id": "gmo-4gb",
+          "name": "4GB",
+          "memory": 4,
+          "cpu": 4,
+          "price": 3113
+        },
+        {
+          "id": "gmo-6gb",
+          "name": "6GB",
+          "memory": 6,
+          "cpu": 5,
+          "price": 5698
+        },
+        {
+          "id": "gmo-8gb",
+          "name": "8GB",
+          "memory": 8,
+          "cpu": 6,
+          "price": 7898
+        },
+        {
+          "id": "gmo-12gb",
+          "name": "12GB",
+          "memory": 12,
+          "cpu": 7,
+          "price": 12408
+        }
+      ]
+    },
+    {
+      "serviceId": "gmo-cloud",
+      "checkedAt": "2026-12-07",
+      "currency": "JPY",
+      "plans": [
+        {
+          "id": "gmo-1gb",
+          "name": "1GB",
+          "memory": 1,
+          "cpu": 2,
+          "price": 1078
+        },
+        {
+          "id": "gmo-2gb",
+          "name": "2GB",
+          "memory": 2,
+          "cpu": 3,
+          "price": 1628
+        },
+        {
+          "id": "gmo-4gb",
+          "name": "4GB",
+          "memory": 4,
+          "cpu": 4,
+          "price": 3113
+        },
+        {
+          "id": "gmo-6gb",
+          "name": "6GB",
+          "memory": 6,
+          "cpu": 5,
+          "price": 5698
+        },
+        {
+          "id": "gmo-8gb",
+          "name": "8GB",
+          "memory": 8,
+          "cpu": 6,
+          "price": 7898
+        },
+        {
+          "id": "gmo-12gb",
+          "name": "12GB",
+          "memory": 12,
+          "cpu": 7,
+          "price": 12408
+        }
+      ]
+    },
+    {
+      "serviceId": "kagoya",
+      "checkedAt": "2026-06-04",
+      "currency": "JPY",
+      "plans": [
+        {
+          "id": "kagoya-1gb",
+          "name": "1GB",
+          "memory": 1,
+          "cpu": 1,
+          "price": 550
+        },
+        {
+          "id": "kagoya-2gb",
+          "name": "2GB",
+          "memory": 2,
+          "cpu": 2,
+          "price": 770
+        },
+        {
+          "id": "kagoya-3gb",
+          "name": "3GB",
+          "memory": 3,
+          "cpu": 3,
+          "price": 1430
+        },
+        {
+          "id": "kagoya-4gb",
+          "name": "4GB",
+          "memory": 4,
+          "cpu": 4,
+          "price": 1760
+        },
+        {
+          "id": "kagoya-8gb",
+          "name": "8GB",
+          "memory": 8,
+          "cpu": 6,
+          "price": 3410
+        },
+        {
+          "id": "kagoya-16gb",
+          "name": "16GB",
+          "memory": 16,
+          "cpu": 8,
+          "price": 7810
+        },
+        {
+          "id": "kagoya-32gb",
+          "name": "32GB",
+          "memory": 32,
+          "cpu": 12,
+          "price": 20130
+        }
+      ]
+    },
+    {
+      "serviceId": "kagoya",
+      "checkedAt": "2026-12-07",
+      "currency": "JPY",
+      "plans": [
+        {
+          "id": "kagoya-1gb",
+          "name": "1GB",
+          "memory": 1,
+          "cpu": 1,
+          "price": 550
+        },
+        {
+          "id": "kagoya-2gb",
+          "name": "2GB",
+          "memory": 2,
+          "cpu": 2,
+          "price": 770
+        },
+        {
+          "id": "kagoya-3gb",
+          "name": "3GB",
+          "memory": 3,
+          "cpu": 3,
+          "price": 1430
+        },
+        {
+          "id": "kagoya-4gb",
+          "name": "4GB",
+          "memory": 4,
+          "cpu": 4,
+          "price": 1760
+        },
+        {
+          "id": "kagoya-8gb",
+          "name": "8GB",
+          "memory": 8,
+          "cpu": 6,
+          "price": 3410
+        },
+        {
+          "id": "kagoya-16gb",
+          "name": "16GB",
+          "memory": 16,
+          "cpu": 8,
+          "price": 7810
+        },
+        {
+          "id": "kagoya-32gb",
+          "name": "32GB",
+          "memory": 32,
+          "cpu": 12,
+          "price": 20130
+        }
+      ]
+    },
+    {
+      "serviceId": "linode",
+      "checkedAt": "2026-06-04",
+      "currency": "JPY",
+      "plans": [
+        {
+          "id": "linode-2g",
+          "name": "Shared 2GB",
+          "memory": 2,
+          "cpu": 1,
+          "price": 1800
+        },
+        {
+          "id": "linode-4g",
+          "name": "Shared 4GB",
+          "memory": 4,
+          "cpu": 2,
+          "price": 3600
+        },
+        {
+          "id": "linode-8g",
+          "name": "Shared 8GB",
+          "memory": 8,
+          "cpu": 4,
+          "price": 7200
+        }
+      ]
+    },
+    {
+      "serviceId": "onamae-vps",
+      "checkedAt": "2026-06-04",
+      "currency": "JPY",
+      "plans": [
+        {
+          "id": "onamae-vps-1gb",
+          "name": "1GB",
+          "memory": 1,
+          "cpu": 2,
+          "price": 985
+        },
+        {
+          "id": "onamae-vps-2gb",
+          "name": "2GB",
+          "memory": 2,
+          "cpu": 3,
+          "price": 1446
+        },
+        {
+          "id": "onamae-vps-4gb",
+          "name": "4GB",
+          "memory": 4,
+          "cpu": 4,
+          "price": 4065
+        },
+        {
+          "id": "onamae-vps-8gb",
+          "name": "8GB",
+          "memory": 8,
+          "cpu": 6,
+          "price": 8255
+        },
+        {
+          "id": "onamae-vps-16gb",
+          "name": "16GB",
+          "memory": 16,
+          "cpu": 10,
+          "price": 16636
+        }
+      ]
+    },
+    {
+      "serviceId": "onamae-vps",
+      "checkedAt": "2026-12-07",
+      "currency": "JPY",
+      "plans": [
+        {
+          "id": "onamae-vps-1gb",
+          "name": "1GB",
+          "memory": 1,
+          "cpu": 2,
+          "price": 985
+        },
+        {
+          "id": "onamae-vps-2gb",
+          "name": "2GB",
+          "memory": 2,
+          "cpu": 3,
+          "price": 1446
+        },
+        {
+          "id": "onamae-vps-4gb",
+          "name": "4GB",
+          "memory": 4,
+          "cpu": 4,
+          "price": 4065
+        },
+        {
+          "id": "onamae-vps-8gb",
+          "name": "8GB",
+          "memory": 8,
+          "cpu": 6,
+          "price": 8255
+        },
+        {
+          "id": "onamae-vps-16gb",
+          "name": "16GB",
+          "memory": 16,
+          "cpu": 10,
+          "price": 16636
+        }
+      ]
+    },
+    {
+      "serviceId": "sakura",
+      "checkedAt": "2026-06-04",
+      "currency": "JPY",
+      "plans": [
+        {
+          "id": "sakura-512mb",
+          "name": "512MB",
+          "memory": 0.5,
+          "cpu": 1,
+          "price": 643
+        },
+        {
+          "id": "sakura-1g",
+          "name": "1G",
+          "memory": 1,
+          "cpu": 2,
+          "price": 880
+        },
+        {
+          "id": "sakura-2g",
+          "name": "2G",
+          "memory": 2,
+          "cpu": 3,
+          "price": 1738
+        },
+        {
+          "id": "sakura-4g",
+          "name": "4G",
+          "memory": 4,
+          "cpu": 4,
+          "price": 3520
+        },
+        {
+          "id": "sakura-8g",
+          "name": "8G",
+          "memory": 8,
+          "cpu": 6,
+          "price": 7040
+        },
+        {
+          "id": "sakura-16g",
+          "name": "16G",
+          "memory": 16,
+          "cpu": 8,
+          "price": 13200
+        },
+        {
+          "id": "sakura-32g",
+          "name": "32G",
+          "memory": 32,
+          "cpu": 10,
+          "price": 26400
+        }
+      ]
+    },
+    {
+      "serviceId": "sakura",
+      "checkedAt": "2026-12-07",
+      "currency": "JPY",
+      "plans": [
+        {
+          "id": "sakura-512mb",
+          "name": "512MB",
+          "memory": 0.5,
+          "cpu": 1,
+          "price": 643
+        },
+        {
+          "id": "sakura-1g",
+          "name": "1G",
+          "memory": 1,
+          "cpu": 2,
+          "price": 880
+        },
+        {
+          "id": "sakura-2g",
+          "name": "2G",
+          "memory": 2,
+          "cpu": 3,
+          "price": 1738
+        },
+        {
+          "id": "sakura-4g",
+          "name": "4G",
+          "memory": 4,
+          "cpu": 4,
+          "price": 3520
+        },
+        {
+          "id": "sakura-8g",
+          "name": "8G",
+          "memory": 8,
+          "cpu": 6,
+          "price": 7040
+        },
+        {
+          "id": "sakura-16g",
+          "name": "16G",
+          "memory": 16,
+          "cpu": 8,
+          "price": 13200
+        },
+        {
+          "id": "sakura-32g",
+          "name": "32G",
+          "memory": 32,
+          "cpu": 10,
+          "price": 26400
+        }
+      ]
+    },
+    {
+      "serviceId": "shin-vps",
+      "checkedAt": "2026-10-17",
+      "currency": "JPY",
+      "plans": [
+        {
+          "id": "shin-standard-512mb",
+          "name": "Standard 512MB",
+          "memory": 0.5,
+          "cpu": 1,
+          "price": 1240
+        },
+        {
+          "id": "shin-standard-1gb",
+          "name": "Standard 1GB",
+          "memory": 1,
+          "cpu": 2,
+          "price": 1590
+        },
+        {
+          "id": "shin-standard-2gb",
+          "name": "Standard 2GB",
+          "memory": 2,
+          "cpu": 3,
+          "price": 2550
+        },
+        {
+          "id": "shin-standard-4gb",
+          "name": "Standard 4GB",
+          "memory": 4,
+          "cpu": 4,
+          "price": 4970
+        },
+        {
+          "id": "shin-standard-8gb",
+          "name": "Standard 8GB",
+          "memory": 8,
+          "cpu": 6,
+          "price": 9940
+        },
+        {
+          "id": "shin-standard-16gb",
+          "name": "Standard 16GB",
+          "memory": 16,
+          "cpu": 8,
+          "price": 19870
+        },
+        {
+          "id": "shin-standard-32gb",
+          "name": "Standard 32GB",
+          "memory": 32,
+          "cpu": 12,
+          "price": 39740
+        },
+        {
+          "id": "shin-memory-1gb",
+          "name": "Memory 1GB",
+          "memory": 1,
+          "cpu": 1,
+          "price": 750
+        },
+        {
+          "id": "shin-memory-2gb",
+          "name": "Memory 2GB",
+          "memory": 2,
+          "cpu": 2,
+          "price": 1040
+        },
+        {
+          "id": "shin-memory-4gb",
+          "name": "Memory 4GB",
+          "memory": 4,
+          "cpu": 3,
+          "price": 1800
+        },
+        {
+          "id": "shin-memory-8gb",
+          "name": "Memory 8GB",
+          "memory": 8,
+          "cpu": 4,
+          "price": 3450
+        },
+        {
+          "id": "shin-memory-16gb",
+          "name": "Memory 16GB",
+          "memory": 16,
+          "cpu": 6,
+          "price": 6760
+        },
+        {
+          "id": "shin-memory-32gb",
+          "name": "Memory 32GB",
+          "memory": 32,
+          "cpu": 8,
+          "price": 16560
+        },
+        {
+          "id": "shin-memory-64gb",
+          "name": "Memory 64GB",
+          "memory": 64,
+          "cpu": 12,
+          "price": 33121
+        }
+      ]
+    },
+    {
+      "serviceId": "shin-vps",
+      "checkedAt": "2026-12-07",
+      "currency": "JPY",
+      "plans": [
+        {
+          "id": "shin-standard-512mb",
+          "name": "Standard 512MB",
+          "memory": 0.5,
+          "cpu": 1,
+          "price": 1240
+        },
+        {
+          "id": "shin-standard-1gb",
+          "name": "Standard 1GB",
+          "memory": 1,
+          "cpu": 2,
+          "price": 1590
+        },
+        {
+          "id": "shin-standard-2gb",
+          "name": "Standard 2GB",
+          "memory": 2,
+          "cpu": 3,
+          "price": 2550
+        },
+        {
+          "id": "shin-standard-4gb",
+          "name": "Standard 4GB",
+          "memory": 4,
+          "cpu": 4,
+          "price": 4970
+        },
+        {
+          "id": "shin-standard-8gb",
+          "name": "Standard 8GB",
+          "memory": 8,
+          "cpu": 6,
+          "price": 9940
+        },
+        {
+          "id": "shin-standard-16gb",
+          "name": "Standard 16GB",
+          "memory": 16,
+          "cpu": 8,
+          "price": 19870
+        },
+        {
+          "id": "shin-standard-32gb",
+          "name": "Standard 32GB",
+          "memory": 32,
+          "cpu": 12,
+          "price": 39740
+        },
+        {
+          "id": "shin-memory-1gb",
+          "name": "Memory 1GB",
+          "memory": 1,
+          "cpu": 1,
+          "price": 750
+        },
+        {
+          "id": "shin-memory-2gb",
+          "name": "Memory 2GB",
+          "memory": 2,
+          "cpu": 2,
+          "price": 1040
+        },
+        {
+          "id": "shin-memory-4gb",
+          "name": "Memory 4GB",
+          "memory": 4,
+          "cpu": 3,
+          "price": 1800
+        },
+        {
+          "id": "shin-memory-8gb",
+          "name": "Memory 8GB",
+          "memory": 8,
+          "cpu": 4,
+          "price": 3450
+        },
+        {
+          "id": "shin-memory-16gb",
+          "name": "Memory 16GB",
+          "memory": 16,
+          "cpu": 6,
+          "price": 6760
+        },
+        {
+          "id": "shin-memory-32gb",
+          "name": "Memory 32GB",
+          "memory": 32,
+          "cpu": 8,
+          "price": 16560
+        },
+        {
+          "id": "shin-memory-64gb",
+          "name": "Memory 64GB",
+          "memory": 64,
+          "cpu": 12,
+          "price": 33121
+        }
+      ]
+    },
+    {
+      "serviceId": "webarena-indigo",
+      "checkedAt": "2026-06-04",
+      "currency": "JPY",
+      "plans": [
+        {
+          "id": "webarena-indigo-768mb",
+          "name": "768MB",
+          "memory": 0.768,
+          "cpu": 1,
+          "price": 319
+        },
+        {
+          "id": "webarena-indigo-1gb",
+          "name": "1GB",
+          "memory": 1,
+          "cpu": 1,
+          "price": 449
+        },
+        {
+          "id": "webarena-indigo-2gb",
+          "name": "2GB",
+          "memory": 2,
+          "cpu": 2,
+          "price": 814
+        },
+        {
+          "id": "webarena-indigo-4gb",
+          "name": "4GB",
+          "memory": 4,
+          "cpu": 4,
+          "price": 1630
+        },
+        {
+          "id": "webarena-indigo-8gb",
+          "name": "8GB",
+          "memory": 8,
+          "cpu": 6,
+          "price": 3410
+        },
+        {
+          "id": "webarena-indigo-16gb",
+          "name": "16GB",
+          "memory": 16,
+          "cpu": 6,
+          "price": 7150
+        },
+        {
+          "id": "webarena-indigo-32gb",
+          "name": "32GB",
+          "memory": 32,
+          "cpu": 8,
+          "price": 15400
+        }
+      ]
+    },
+    {
+      "serviceId": "webarena-indigo",
+      "checkedAt": "2026-12-07",
+      "currency": "JPY",
+      "plans": [
+        {
+          "id": "webarena-indigo-768mb",
+          "name": "768MB",
+          "memory": 0.768,
+          "cpu": 1,
+          "price": 319
+        },
+        {
+          "id": "webarena-indigo-1gb",
+          "name": "1GB",
+          "memory": 1,
+          "cpu": 1,
+          "price": 449
+        },
+        {
+          "id": "webarena-indigo-2gb",
+          "name": "2GB",
+          "memory": 2,
+          "cpu": 2,
+          "price": 814
+        },
+        {
+          "id": "webarena-indigo-4gb",
+          "name": "4GB",
+          "memory": 4,
+          "cpu": 4,
+          "price": 1630
+        },
+        {
+          "id": "webarena-indigo-8gb",
+          "name": "8GB",
+          "memory": 8,
+          "cpu": 6,
+          "price": 3410
+        },
+        {
+          "id": "webarena-indigo-16gb",
+          "name": "16GB",
+          "memory": 16,
+          "cpu": 6,
+          "price": 7150
+        },
+        {
+          "id": "webarena-indigo-32gb",
+          "name": "32GB",
+          "memory": 32,
+          "cpu": 8,
+          "price": 15400
+        }
+      ]
+    },
+    {
+      "serviceId": "xserver",
+      "checkedAt": "2026-10-17",
+      "currency": "JPY",
+      "plans": [
+        {
+          "id": "xserver-2g",
+          "name": "2GB",
+          "memory": 2,
+          "cpu": 3,
+          "price": 1980
+        },
+        {
+          "id": "xserver-4g",
+          "name": "4GB",
+          "memory": 4,
+          "cpu": 4,
+          "price": 2640
+        },
+        {
+          "id": "xserver-8g",
+          "name": "8GB",
+          "memory": 8,
+          "cpu": 6,
+          "price": 5280
+        },
+        {
+          "id": "xserver-16g",
+          "name": "16GB",
+          "memory": 16,
+          "cpu": 8,
+          "price": 11770
+        },
+        {
+          "id": "xserver-32g",
+          "name": "32GB",
+          "memory": 32,
+          "cpu": 12,
+          "price": 26510
+        },
+        {
+          "id": "xserver-64g",
+          "name": "64GB",
+          "memory": 64,
+          "cpu": 24,
+          "price": 53020
+        }
+      ]
+    },
+    {
+      "serviceId": "xserver",
+      "checkedAt": "2026-12-07",
+      "currency": "JPY",
+      "plans": [
+        {
+          "id": "xserver-2g",
+          "name": "2GB",
+          "memory": 2,
+          "cpu": 3,
+          "price": 1980
+        },
+        {
+          "id": "xserver-4g",
+          "name": "4GB",
+          "memory": 4,
+          "cpu": 4,
+          "price": 2640
+        },
+        {
+          "id": "xserver-8g",
+          "name": "8GB",
+          "memory": 8,
+          "cpu": 6,
+          "price": 5280
+        },
+        {
+          "id": "xserver-16g",
+          "name": "16GB",
+          "memory": 16,
+          "cpu": 8,
+          "price": 11770
+        },
+        {
+          "id": "xserver-32g",
+          "name": "32GB",
+          "memory": 32,
+          "cpu": 12,
+          "price": 26510
+        },
+        {
+          "id": "xserver-64g",
+          "name": "64GB",
+          "memory": 64,
+          "cpu": 24,
+          "price": 53020
+        }
+      ]
+    }
+  ]
+}
