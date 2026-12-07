@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { AffiliateAlternatives } from "../../../components/affiliate-alternatives"
 import { FilteredVpsPage } from "../../../components/filtered-vps-page"
 import {
   BulletList,
@@ -148,6 +149,11 @@ const OverseasVpsPage = () => (
         日本の利用者向けに海外VPSを使う場合は、東京・大阪リージョンを選べるサービスにすると通信の遅延を抑えられます。
       </p>
     </Section>
+    <AffiliateAlternatives
+      description="利用者の多くが日本国内にいるサイトやサービスなら、国内リージョンのVPSは通信の遅延が小さく、円建てで為替の影響も受けません。日本語サポートも受けられます。メモリ2GB以上のプランがある国内VPSを安い順に並べました。"
+      memory={2}
+      title="日本向けのサイトなら国内VPSも比較"
+    />
     <Section id="faq" title="海外VPSのよくある質問">
       {faqs.map((faq) => (
         <div key={faq.question}>

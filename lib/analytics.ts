@@ -11,6 +11,7 @@ export type AffiliatePlacement =
   | "floating_cta"
   | "service_card"
   | "campaign"
+  | "alternatives"
 
 export type AffiliateLinkType = "affiliate" | "official"
 

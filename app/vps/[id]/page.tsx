@@ -6,7 +6,9 @@ import {
   AffiliatePixel,
   PrDisclosure,
 } from "../../../components/affiliate-link"
+import { AffiliateAlternatives } from "../../../components/affiliate-alternatives"
 import { TrackOnMount } from "../../../components/analytics-listener"
+import { FloatingCta } from "../../../components/floating-cta"
 import { Breadcrumbs } from "../../../components/breadcrumbs"
 import { PriceComparisonTable } from "../../../components/price-comparison-table"
 import { ServiceIcon } from "../../../components/service-icon"
@@ -186,6 +188,12 @@ const VpsDetailPage = async ({ params }: Props) => {
     },
   ]
 
+  // 提携リンクのないサービスのページでは、同じメモリ帯の提携先国内VPSを比較候補として出す
+  const showAlternatives = !hasAffiliate(service)
+  const alternativesMemory = service.plans.some((plan) => plan.memory === 2)
+    ? 2
+    : Math.max(1, Math.ceil(lowestPricePlan.memory))
+
   const toc: TocItem[] = [
     { id: "features", label: `${service.name}の特徴・おすすめポイント` },
     { id: "pricing", label: "料金プラン一覧・スペック比較" },
@@ -193,6 +201,9 @@ const VpsDetailPage = async ({ params }: Props) => {
       id: `topic-${index + 1}`,
       label: section.heading,
     })),
+    ...(showAlternatives
+      ? [{ id: "alternatives", label: "あわせて比較したい国内VPS" }]
+      : []),
     { id: "campaign", label: "キャンペーン情報" },
     { id: "compare", label: "他社VPSとの料金比較" },
     { id: "pros-cons", label: "メリット・デメリット" },
@@ -429,6 +440,23 @@ const VpsDetailPage = async ({ params }: Props) => {
           ) : null}
         </Section>
       ))}
+
+      {showAlternatives ? (
+        <AffiliateAlternatives
+          description={
+            service.region === "JP"
+              ? `${service.name}とあわせて検討できる、メモリ${formatMemoryLabel(alternativesMemory)}以上のプランがある国内VPSです。料金・CPU・ストレージを並べて確認できます。`
+              : `日本国内の利用者向けのサイトやサービスなら、国内リージョンのVPSは通信の遅延が小さく、円建てで為替の影響も受けません。メモリ${formatMemoryLabel(alternativesMemory)}以上のプランがある国内VPSを安い順に並べました。`
+          }
+          excludeId={service.id}
+          memory={alternativesMemory}
+          title={
+            service.region === "JP"
+              ? `${service.name}とあわせて比較したい国内VPS`
+              : "日本向けなら国内VPSも比較"
+          }
+        />
+      ) : null}
 
       <Section id="campaign" title={`${service.name}のキャンペーン情報`}>
         {activeCampaigns.length ? (
@@ -702,6 +730,21 @@ const VpsDetailPage = async ({ params }: Props) => {
           他のVPSと比較する →
         </Link>
       </section>
+
+      {hasAffiliate(service) ? (
+        <FloatingCta
+          label={`${service.name} 月${formatPrice(service, lowestPricePlan.price)}〜`}
+        >
+          <AffiliateLink
+            placement="floating_cta"
+            planName={lowestPricePlan.name}
+            service={service}
+            variant="compact"
+          >
+            公式サイトを見る
+          </AffiliateLink>
+        </FloatingCta>
+      ) : null}
     </div>
   )
 }
